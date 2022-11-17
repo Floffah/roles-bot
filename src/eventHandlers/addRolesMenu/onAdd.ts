@@ -174,7 +174,7 @@ async function handleSpecificReactionMenu(
                             associatedChannel.isTextBased()
                         ) {
                             await associatedChannel.send(
-                                `Hey <#${reactionRole.associatedChannelId}> squad! Please welcome your new study buddy to the group, <@${user.id}> ] 👋`,
+                                `Hey <#${reactionRole.associatedChannelId}> squad! Please welcome your new study buddy to the group, <@${user.id}> 👋`,
                             )
                         }
                     }
