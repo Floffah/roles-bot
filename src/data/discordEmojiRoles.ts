@@ -127,6 +127,12 @@ export const subjectRoles: RoleData = [
         associatedChannelId: '1042564535036416071',
     },
     {
+        name: 'Engineering',
+        emojiId: '👷',
+        roleId: '1042874558639788082',
+        associatedChannelId: '1042888099887325296',
+    },
+    {
         name: 'International Baccalaureate (IBs)',
         emojiId: '🌎',
         roleId: '1042578313618661426',
