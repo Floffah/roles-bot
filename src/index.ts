@@ -1,39 +1,35 @@
 import { Client, IntentsBitField } from 'discord.js'
 import 'dotenv/config'
 
+import { eventHandlers } from '@/eventHandlers'
+
 export const client = new Client({
-    intents: [IntentsBitField.Flags.Guilds, IntentsBitField.Flags.GuildMembers],
+    intents: [
+        IntentsBitField.Flags.Guilds,
+        IntentsBitField.Flags.GuildMembers,
+        IntentsBitField.Flags.GuildEmojisAndStickers,
+        IntentsBitField.Flags.GuildMessageReactions,
+        IntentsBitField.Flags.GuildMessages,
+    ],
+    presence: {
+        status: 'invisible',
+    },
 })
 
 async function init() {
     await client.login()
 
-    client.user?.setPresence({
-        status: 'invisible',
-    })
+    for (const eventHandler of eventHandlers) {
+        for (const [event, handler] of Object.entries(eventHandler)) {
+            if (event === 'botInit') {
+                await handler()
+            } else {
+                client.on(event, handler)
+            }
+        }
+    }
 
-    // const guild = await client.guilds.fetch('782979049403973682')
-    // const guildMembers = await guild.members.fetch()
-    //
-    // let total = 0
-    // for (const guildMember of guildMembers.values()) {
-    //     if (
-    //         !guildMember.roles.cache.has('798356990359240734') &&
-    //         guildMember.joinedTimestamp &&
-    //         guildMember.joinedTimestamp <
-    //             new Date('September 1, 2022 03:24:00').getTime()
-    //     ) {
-    //         console.log('added role to', guildMember.user.tag)
-    //         total++
-    //         await guildMember.roles.add('798356990359240734')
-    //     }
-    // }
-    // console.log(total)
-
-    client.on('guildMemberAdd', async (member) => {
-        console.log('added role to', member.user.tag)
-        await member.roles.add('798356990359240734')
-    })
+    console.log('bot started')
 }
 
 init()

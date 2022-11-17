@@ -1,5 +1,8 @@
 {
   "packageManager": "yarn@3.2.4",
+  "scripts": {
+    "start": "yarn tsup --minify && node dist/index.js"
+  },
   "dependencies": {
     "discord.js": "^14.6.0",
     "dotenv": "^16.0.3"
