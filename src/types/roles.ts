@@ -3,4 +3,7 @@ export type RoleData = {
     emojiId: string
     roleId: string
     associatedChannelId?: string
+    associatedRoomName?: string
+    associatedRoomDescription?: string
+    associatedRoomLink?: string
 }[]

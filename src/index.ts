@@ -1,7 +1,9 @@
-import { Client, IntentsBitField } from 'discord.js'
+import { Client, IntentsBitField, SlashCommandBuilder } from 'discord.js'
 import 'dotenv/config'
 
+import { commands } from '@/commands'
 import { eventHandlers } from '@/eventHandlers'
+import { Command } from '@/types/commands'
 
 export const client = new Client({
     intents: [
@@ -16,6 +18,8 @@ export const client = new Client({
     },
 })
 
+export const registeredCommands = new Map<string, Command>()
+
 async function init() {
     await client.login()
 
@@ -28,6 +32,20 @@ async function init() {
             }
         }
     }
+
+    let applicationCommands: SlashCommandBuilder[] = []
+
+    for (const command of commands) {
+        applicationCommands.push(
+            new SlashCommandBuilder()
+                .setName(command.name)
+                .setDescription(command.description),
+        )
+
+        registeredCommands.set(command.name, command)
+    }
+
+    await client.application?.commands.set(applicationCommands)
 
     console.log('bot started')
 }
