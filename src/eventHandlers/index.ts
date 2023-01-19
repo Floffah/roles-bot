@@ -1,6 +1,7 @@
 import { ClientEvents } from 'discord.js'
 
 import { addRolesMenu } from '@/eventHandlers/addRolesMenu'
+import { autoRoleEventHandler } from '@/eventHandlers/autoRole'
 import { commandHandlerEventHandler } from '@/eventHandlers/commandHandler'
 
 export type EventHandler = Partial<
@@ -11,7 +12,7 @@ export type EventHandler = Partial<
 >
 
 export const eventHandlers: EventHandler[] = [
-    // autoRoleEventHandler,
+    autoRoleEventHandler,
     addRolesMenu,
     commandHandlerEventHandler,
 ]
