@@ -48,6 +48,18 @@ async function init() {
     await client.application?.commands.set(applicationCommands)
 
     console.log('bot started')
+
+    const studyverseGuild = await client.guilds.fetch('782979049403973682')
+    const members = await studyverseGuild.members.fetch()
+    for (let member of members.values()) {
+        if (member.user.bot) continue
+        member = await member.fetch()
+        const roles = member.roles.cache
+        if (roles.size === 0) {
+            await member.roles.add('1042874549731078196')
+            console.log('added missing role')
+        }
+    }
 }
 
 init()
