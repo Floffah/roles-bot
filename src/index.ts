@@ -51,6 +51,7 @@ async function init() {
 
     const studyverseGuild = await client.guilds.fetch('782979049403973682')
     const members = await studyverseGuild.members.fetch()
+    console.log('members', members.size)
     for (let member of members.values()) {
         if (member.user.bot) continue
         member = await member.fetch()
@@ -58,6 +59,8 @@ async function init() {
         if (roles.size === 0) {
             await member.roles.add('1042874549731078196')
             console.log('added missing role')
+        } else {
+            console.log('skipped user')
         }
     }
 }
