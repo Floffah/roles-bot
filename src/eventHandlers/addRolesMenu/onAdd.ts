@@ -163,21 +163,21 @@ async function handleSpecificReactionMenu(
                 if (reactionRole) {
                     await member.roles.add(reactionRole.roleId)
 
-                    if (reactionRole.associatedChannelId) {
-                        const associatedChannel =
-                            await reaction.message.guild?.channels.fetch(
-                                reactionRole.associatedChannelId,
-                            )
-
-                        if (
-                            associatedChannel &&
-                            associatedChannel.isTextBased()
-                        ) {
-                            await associatedChannel.send(
-                                `Hey <#${reactionRole.associatedChannelId}> squad! Please welcome your new study buddy to the group, <@${user.id}> 👋`,
-                            )
-                        }
-                    }
+                    // if (reactionRole.associatedChannelId) {
+                    //     const associatedChannel =
+                    //         await reaction.message.guild?.channels.fetch(
+                    //             reactionRole.associatedChannelId,
+                    //         )
+                    //
+                    //     if (
+                    //         associatedChannel &&
+                    //         associatedChannel.isTextBased()
+                    //     ) {
+                    //         await associatedChannel.send(
+                    //             `Hey <#${reactionRole.associatedChannelId}> squad! Please welcome your new study buddy to the group, <@${user.id}> 👋`,
+                    //         )
+                    //     }
+                    // }
 
                     resolve()
 
