@@ -56,7 +56,7 @@ async function init() {
         if (member.user.bot) continue
         member = await member.fetch()
         const roles = member.roles.cache
-        if (roles.size === 0) {
+        if (!roles.has('1042874549731078196') && !member.user.bot) {
             await member.roles.add('1042874549731078196')
             console.log('added missing role')
         } else {
